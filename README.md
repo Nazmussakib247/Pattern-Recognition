@@ -44,4 +44,4 @@ Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
 
 ## Author
 
-Nazmus Sakib
+[Nazmus Sakib](https://www.linkedin.com/in/nazmussakib247?utm_source=share_via&utm_content=profile&utm_medium=member_android)
