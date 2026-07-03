@@ -18,7 +18,7 @@ Pattern-Recognition/
         ├── classification_results.png  # Output/result visualization
         └── docs/
             ├── Assigned_Task.pdf            # Original assignment/task sheet
-            └── 11220320888_NazmusSakib.docx # Report (editable)
+            └── 11220320888_NazmusSakib.pdf # Submitted Report 
 ```
 
 Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
