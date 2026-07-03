@@ -50,9 +50,4 @@ Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
 | Lab-02 | Classification using Gaussian (Normal) density estimation + Bayes' theorem | [Lab02_Source_Code.ipynb](LAB-Works/Lab-02/Lab02_Source_Code.ipynb) |
 
 ## Author
-
-<<<<<<< HEAD
-[Nazmus Sakib]()
-=======
 [Nazmus Sakib](https://www.linkedin.com/in/nazmussakib247?utm_source=share_via&utm_content=profile&utm_medium=member_android)
->>>>>>> 3e98a24d24eedfbba8b7572b479fb3e6d9092f87
