@@ -7,18 +7,24 @@ Lab work, source code, and assignment submissions for the Pattern Recognition co
 ```
 Pattern-Recognition/
 └── LAB-Works/
-    └── Lab-01/
-        ├── Lab01_Source_Code.ipynb     # Jupyter notebook with the lab implementation
+    ├── Lab-01/
+    │   ├── Lab01_Source_Code.ipynb     # Jupyter notebook with the lab implementation
+    │   ├── classification_results.png  # Output/result visualization
+    │   └── docs/
+    │       ├── Assigned_Task.pdf           # Original assignment/task sheet
+    │       └── 11220320888_NazmusSakib.pdf # Submitted report
+    └── Lab-02/
+        ├── Lab02_Source_Code.ipynb     # Jupyter notebook with the lab implementation
         ├── classification_results.png  # Output/result visualization
         └── docs/
-            ├── Assigned_Task.pdf       # Original assignment/task sheet
-            └── 11220320888_NazmusSakib.pdf  # Submitted report
+            ├── Assigned_Task.pdf            # Original assignment/task sheet
+            └── 11220320888_NazmusSakib.docx # Report (editable)
 ```
 
 Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
 - A self-contained Jupyter notebook with the implementation
 - Any generated result images/plots
-- A `docs/` folder with the assignment sheet and the final submitted report
+- A `docs/` folder with the assignment sheet and the final report
 
 ## Getting Started
 
@@ -29,7 +35,7 @@ Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
    ```
 2. Create a virtual environment and install the typical scientific Python stack used by the notebooks:
    ```bash
-   pip install numpy pandas matplotlib scikit-learn jupyter
+   pip install numpy pandas matplotlib seaborn scikit-learn jupyter
    ```
 3. Launch Jupyter and open the desired lab notebook:
    ```bash
@@ -40,8 +46,9 @@ Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
 
 | Lab | Description | Notebook |
 |-----|--------------|----------|
-| Lab-01 | Pattern classification task | [Lab01_Source_Code.ipynb](LAB-Works/Lab-01/Lab01_Source_Code.ipynb) |
+| Lab-01 | Classification using histogram-based density estimation + Bayes' theorem | [Lab01_Source_Code.ipynb](LAB-Works/Lab-01/Lab01_Source_Code.ipynb) |
+| Lab-02 | Classification using Gaussian (Normal) density estimation + Bayes' theorem | [Lab02_Source_Code.ipynb](LAB-Works/Lab-02/Lab02_Source_Code.ipynb) |
 
 ## Author
 
-Nazmus Sakib
+[Nazmus Sakib]()
