@@ -29,10 +29,8 @@ Pattern-Recognition/
         └── forgy.cpp                    # Forgy initialization implementation
 ```
 
-Each lab lives in its own `Lab-XX` folder under `LAB-Works/`, containing:
-- A self-contained Jupyter notebook with the implementation
-- Any generated result images/plots
-- A `docs/` folder with the assignment sheet and the final report
+Labs 01–02 are notebook-based submissions with result images and reports.
+Labs 03–05 are C++ implementations; Lab 03 also includes its documentation.
 
 Labs 03–05 contain C++ implementations and can be compiled with a standard
 C++ compiler such as `g++`.
@@ -65,15 +63,27 @@ C++ compiler such as `g++`.
 
 ## Running the C++ Labs
 
-From the repository root, compile and run a lab with:
+From the repository root, compile and run the C++ labs with:
 
 ```bash
 g++ "LAB-Works/Lab-03/triangle_kernal.cpp" -o triangle_kernal
 ./triangle_kernal
+
+g++ "LAB-Works/Lab-04/K_means.cpp" -o K_means
+./K_means
+
+g++ "LAB-Works/Lab-05/forgy.cpp" -o forgy
+./forgy
 ```
 
-Replace the source path and executable name with the corresponding Lab-04 or
-Lab-05 file when running those implementations.
+The C++ programs validate sample counts, cluster counts, numeric input, and
+the triangular-window base before processing.
+
+## Validation
+
+The repository includes a GitHub Actions workflow that compiles all C++ labs
+with warnings enabled on every push and pull request. Build artifacts and
+temporary editor files are intentionally excluded from version control.
 
 ## Author
 [Nazmus Sakib](https://www.linkedin.com/in/nazmussakib247?utm_source=share_via&utm_content=profile&utm_medium=member_android)

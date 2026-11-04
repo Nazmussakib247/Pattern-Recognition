@@ -1,0 +1,32 @@
+name: Build C++ labs
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ labs
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -Wall -Wextra -Wpedantic \
+            LAB-Works/Lab-03/triangle_kernal.cpp -o build/triangle_kernal
+          g++ -std=c++17 -Wall -Wextra -Wpedantic \
+            LAB-Works/Lab-04/K_means.cpp -o build/K_means
+          g++ -std=c++17 -Wall -Wextra -Wpedantic \
+            LAB-Works/Lab-05/forgy.cpp -o build/forgy
+
+      - name: Smoke test triangular kernel
+        run: |
+          printf '5\n1 2 3 4 5\n2\n3\n' | ./build/triangle_kernal
+
+      - name: Smoke test clustering labs
+        run: |
+          input='6\n0 0\n1 1\n10 10\n11 11\n0 1\n10 11\n2\n'
+          printf "$input" | ./build/K_means
+          printf "$input" | ./build/forgy

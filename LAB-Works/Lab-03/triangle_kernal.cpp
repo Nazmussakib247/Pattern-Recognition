@@ -1,60 +1,61 @@
 #include <iostream>
+#include <limits>
+#include <vector>
 
 using namespace std;
 
-// absulate value 
 double getAbsoluteValue(double val) {
-    if (val < 0) {
-        return -val;
-    }
-    return val;
+    return val < 0 ? -val : val;
 }
 
 int main() {
     int N;
     cout << "Enter total number of sample points: ";
-    cin >> N;
+    if (!(cin >> N) || N <= 0) {
+        cerr << "Error: the number of sample points must be positive." << endl;
+        return 1;
+    }
 
-    double sample_points[100]; // array
+    vector<double> sample_points(N);
     cout << "Enter the sample points (space-separated): ";
     for (int i = 0; i < N; i++) {
-        cin >> sample_points[i];
+        if (!(cin >> sample_points[i])) {
+            cerr << "Error: every sample point must be a number." << endl;
+            return 1;
+        }
     }
 
     double base, target_x;
     cout << "Enter the base of the triangular window: ";
-    cin >> base;
+    if (!(cin >> base) || base <= 0) {
+        cerr << "Error: the triangular window base must be positive." << endl;
+        return 1;
+    }
 
     cout << "Enter the target point (x) at which density is required: ";
-    cin >> target_x;
+    if (!(cin >> target_x)) {
+        cerr << "Error: the target point must be a number." << endl;
+        return 1;
+    }
 
     double half_base = base / 2.0;
     double lower_bound = target_x - half_base;
     double upper_bound = target_x + half_base;
     double peak_height = 2.0 / base;
 
-    // arrays to store points inside the window and their contributions
-    double inside_points[100];
-    double contributions[100];
-    int inside_count = 0;
+    vector<double> inside_points;
+    vector<double> contributions;
     
     double total_contribution = 0.0;
 
-    // loop for each sample point to check if it lies within the triangular window
     for (int i = 0; i < N; i++) {
         double pt = sample_points[i];
         
-        // check if the point lies within the triangular window
         if (pt >= lower_bound && pt <= upper_bound) {
             double distance = getAbsoluteValue(target_x - pt);
-            
-            // triangular contribution formula: contribution = peak_height * (1 - (distance / half_base))
             double contribution = peak_height * (1.0 - (distance / half_base));
-            
-            // save array 
-            inside_points[inside_count] = pt;
-            contributions[inside_count] = contribution;
-            inside_count++;
+            inside_points.push_back(pt);
+            contributions.push_back(contribution);
             
             total_contribution += contribution;
         }
@@ -66,12 +67,12 @@ int main() {
     // output results
     cout << "\n================ OUTPUT ================" << endl;
     cout << "Sample points inside the window [" << lower_bound << ", " << upper_bound << "]:" << endl;
-    for (int i = 0; i < inside_count; i++) {
+    for (size_t i = 0; i < inside_points.size(); i++) {
         cout << inside_points[i] << " ";
     }
     
     cout << "\n\nDensity contribution of each point inside:" << endl;
-    for (int i = 0; i < inside_count; i++) {
+    for (size_t i = 0; i < inside_points.size(); i++) {
         cout << "Point " << inside_points[i] << " -> " << contributions[i] << endl;
     }
 

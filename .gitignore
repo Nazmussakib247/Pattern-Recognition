@@ -19,6 +19,10 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Local build artifacts and temporary editor files
+*.exe
+tempCodeRunnerFile.cpp
+
 # Distribution / packaging
 build/
 dist/

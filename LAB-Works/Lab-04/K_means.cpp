@@ -1,9 +1,10 @@
 #include <iostream>
 #include <iomanip>
+#include <limits>
+#include <vector>
 
 using namespace std;
 
-// square root find ing Euclidean distance without built-in sqrt()
 double getSquareRoot(double n) {
     if (n <= 0) return 0;
     double x = n;
@@ -13,7 +14,6 @@ double getSquareRoot(double n) {
     return x;
 }
 
-// manually find Euclidean distance between two points without built-in sqrt()
 double getEuclideanDistance(double x1, double y1, double x2, double y2) {
     double dx = x1 - x2;
     double dy = y1 - y2;
@@ -23,29 +23,38 @@ double getEuclideanDistance(double x1, double y1, double x2, double y2) {
 int main() {
     int n, k;
     cout << "Enter number of samples: ";
-    cin >> n;
+    if (!(cin >> n) || n <= 0) {
+        cerr << "Error: the number of samples must be positive." << endl;
+        return 1;
+    }
 
-    double x[100], y[100];
+    vector<double> x(n), y(n);
     cout << "Enter the sample points (x y):\n";
     for (int i = 0; i < n; i++) {
-        cin >> x[i] >> y[i];
+        if (!(cin >> x[i] >> y[i])) {
+            cerr << "Error: every sample point must contain two numbers." << endl;
+            return 1;
+        }
     }
 
     cout << "Enter number of clusters K (2 or 3): ";
-    cin >> k;
+    if (!(cin >> k) || k < 2 || k > 3 || k > n) {
+        cerr << "Error: K must be 2 or 3 and cannot exceed the sample count." << endl;
+        return 1;
+    }
 
-    // forgy initialization: first K points are taken as initial cluster centers
-    double cx[3], cy[3];
+    vector<double> cx(k), cy(k);
     for (int i = 0; i < k; i++) {
         cx[i] = x[i];
         cy[i] = y[i];
     }
 
-    int assignedCluster[100];
+    vector<int> assignedCluster(n, -1);
     int iteration = 1;
     bool clusterChanged = true;
+    const int maxIterations = 20;
 
-    while (clusterChanged) {
+    while (clusterChanged && iteration <= maxIterations) {
         clusterChanged = false;
 
         cout << "\n--- Iteration " << iteration << " ---" << endl;
@@ -57,9 +66,9 @@ int main() {
 
         // 1. distance for every point
         for (int i = 0; i < n; i++) {
-            double dist[3];
+            vector<double> dist(k);
             int closestCluster = 0;
-            double minDist = 999999.0; // manually lowest point 
+            double minDist = numeric_limits<double>::max();
 
             for (int c = 0; c < k; c++) {
                 dist[c] = getEuclideanDistance(x[i], y[i], cx[c], cy[c]);
@@ -74,7 +83,6 @@ int main() {
                 assignedCluster[i] = closestCluster;
             }
 
-            // orinting output row 
             cout << left << "x" << i + 1 << "(" << x[i] << "," << y[i] << ")\t"
                  << fixed << setprecision(2) << setw(15) << dist[0]
                  << setw(15) << dist[1];
@@ -82,7 +90,6 @@ int main() {
             cout << "C" << closestCluster + 1 << endl;
         }
 
-        // 2. new center update: calculate the new cluster centers based on the mean of assigned points
         for (int c = 0; c < k; c++) {
             double sumX = 0, sumY = 0;
             int count = 0;
@@ -105,10 +112,12 @@ int main() {
         }
 
         iteration++;
-        if (iteration > 20) break; // safety break to prevent infinite loops in case of non-convergence
     }
 
-    // final result 
+    if (clusterChanged && iteration > maxIterations) {
+        cerr << "Warning: maximum iterations reached before convergence." << endl;
+    }
+
     cout << "\n================ FINAL RESULT ================\n";
     for (int c = 0; c < k; c++) {
         cout << "Cluster C" << c + 1 << " [Center: (" << cx[c] << ", " << cy[c] << ")]: ";
